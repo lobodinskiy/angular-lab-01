@@ -1,6 +1,6 @@
-import { Component, Input } from '@angular/core';
-import { Item } from '../shared/models/item.model';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { NgIf, NgClass } from '@angular/common';
+import { Item } from '../shared/models/item.model';
 
 @Component({
   selector: 'app-item-card',
@@ -11,4 +11,10 @@ import { NgIf, NgClass } from '@angular/common';
 })
 export class ItemCard {
   @Input() item!: Item;
+
+  @Output() selectItem = new EventEmitter<Item>();
+
+  onSelect() {
+    this.selectItem.emit(this.item);
+  }
 }

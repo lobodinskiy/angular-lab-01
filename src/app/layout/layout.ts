@@ -4,10 +4,9 @@ import { ItemsList } from '../items-list/items-list';
 
 @Component({
   selector: 'app-layout',
+  standalone: true,
   imports: [RouterOutlet, ItemsList],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
 })
-export class Layout {
-  title = 'Angular Lab 01';
-}
+export class Layout {}
