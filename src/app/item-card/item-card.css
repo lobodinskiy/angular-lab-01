@@ -1,0 +1,15 @@
+.card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.expensive {
+  border-color: red;
+  background-color: #ffe6e6;
+}
+
+.special {
+  color: red;
+  font-weight: bold;
+}

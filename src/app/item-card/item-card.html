@@ -1,5 +1,8 @@
-<div class="card">
+<div class="card" [ngClass]="{ expensive: item.price > 1000 }">
   <h3>{{ item.title }}</h3>
+
+  <p *ngIf="item.price > 1000" class="special">🔥 Special offer</p>
+
   <p>{{ item.description }}</p>
   <strong>Price: {{ item.price }} $</strong>
 </div>
