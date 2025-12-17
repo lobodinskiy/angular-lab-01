@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { of, Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { Item } from '../models/item.model';
 
 @Injectable({
@@ -18,5 +18,21 @@ export class DataService {
 
   getItemById(id: number): Item | undefined {
     return this.items.find(item => item.id === id);
+  }
+
+  addItem(item: { title: string; description: string; price: number }) {
+    const newId = this.items.length
+      ? Math.max(...this.items.map(i => i.id)) + 1
+      : 1;
+
+    this.items = [
+      ...this.items,
+      {
+        id: newId,
+        title: item.title,
+        description: item.description,
+        price: item.price,
+      },
+    ];
   }
 }
