@@ -1,0 +1,12 @@
+<input
+  type="text"
+  placeholder="Search items..."
+  [(ngModel)]="searchText"
+/>
+
+<div *ngFor="let item of filteredItems">
+  <app-item-card
+    [item]="item"
+    (selectItem)="onItemSelected($event)">
+  </app-item-card>
+</div>
