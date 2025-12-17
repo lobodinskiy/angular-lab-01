@@ -1,32 +1,43 @@
-import { Component } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
+
 import { ItemCard } from '../item-card/item-card';
 import { Item } from '../shared/models/item.model';
+import { DataService } from '../shared/services/data.service';
 
 @Component({
   selector: 'app-items-list',
   standalone: true,
-  imports: [ItemCard, NgFor, NgIf, FormsModule],
+  imports: [ItemCard, NgFor, FormsModule],
   templateUrl: './items-list.html',
   styleUrl: './items-list.css',
 })
-export class ItemsList {
+export class ItemsList implements OnInit, OnDestroy {
+
+  items: Item[] = [];
   searchText = '';
 
-  items: Item[] = [
-    { id: 1, title: 'Laptop', description: 'Powerful laptop for work', price: 1200 },
-    { id: 2, title: 'Smartphone', description: 'Modern smartphone with large display', price: 800 },
-    { id: 3, title: 'Headphones', description: 'Wireless noise-cancelling headphones', price: 250 },
-  ];
+  private sub!: Subscription;
 
-  get filteredItems(): Item[] {
-    return this.items.filter(item =>
-      item.title.toLowerCase().includes(this.searchText.toLowerCase())
-    );
+  constructor(private dataService: DataService) {}
+
+  ngOnInit() {
+    this.sub = this.dataService.items$.subscribe(items => {
+      this.items = items;
+    });
+  }
+
+  onSearchChange() {
+    this.dataService.filterItems(this.searchText);
   }
 
   onItemSelected(item: Item) {
     console.log('Selected item:', item);
+  }
+
+  ngOnDestroy() {
+    this.sub.unsubscribe();
   }
 }

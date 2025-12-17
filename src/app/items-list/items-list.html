@@ -2,10 +2,12 @@
   type="text"
   placeholder="Search items..."
   [(ngModel)]="searchText"
+  (input)="onSearchChange()"
 />
 
-<div *ngFor="let item of filteredItems">
+<div>
   <app-item-card
+    *ngFor="let item of items"
     [item]="item"
     (selectItem)="onItemSelected($event)">
   </app-item-card>
