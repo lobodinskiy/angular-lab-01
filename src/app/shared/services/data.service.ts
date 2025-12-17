@@ -5,29 +5,17 @@ import { Item } from '../models/item.model';
   providedIn: 'root',
 })
 export class DataService {
-
   private items: Item[] = [
-    {
-      id: 1,
-      title: 'Laptop',
-      description: 'Powerful laptop for work',
-      price: 1200,
-    },
-    {
-      id: 2,
-      title: 'Smartphone',
-      description: 'Modern smartphone with large display',
-      price: 800,
-    },
-    {
-      id: 3,
-      title: 'Headphones',
-      description: 'Wireless noise-cancelling headphones',
-      price: 250,
-    },
+    { id: 1, title: 'Laptop', description: 'Powerful laptop for work', price: 1200 },
+    { id: 2, title: 'Smartphone', description: 'Modern smartphone with large display', price: 800 },
+    { id: 3, title: 'Headphones', description: 'Wireless noise-cancelling headphones', price: 250 },
   ];
 
   getItems(): Item[] {
     return this.items;
+  }
+
+  getItemById(id: number): Item | undefined {
+    return this.items.find(item => item.id === id);
   }
 }

@@ -1,11 +1,12 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { NgIf, NgClass } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Item } from '../shared/models/item.model';
 
 @Component({
   selector: 'app-item-card',
   standalone: true,
-  imports: [NgIf, NgClass],
+  imports: [NgIf, NgClass, RouterLink],
   templateUrl: './item-card.html',
   styleUrl: './item-card.css',
 })

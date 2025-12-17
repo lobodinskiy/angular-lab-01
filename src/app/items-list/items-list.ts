@@ -7,7 +7,7 @@ import { Item } from '../shared/models/item.model';
 @Component({
   selector: 'app-items-list',
   standalone: true,
-  imports: [ItemCard, NgFor, NgIf, FormsModule],
+  imports: [ItemCard, NgFor, FormsModule],
   templateUrl: './items-list.html',
   styleUrl: './items-list.css',
 })

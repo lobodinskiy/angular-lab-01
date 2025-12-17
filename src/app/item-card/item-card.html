@@ -6,5 +6,6 @@
   <p>{{ item.description }}</p>
   <strong>Price: {{ item.price }} $</strong>
 
-  <button (click)="onSelect()">Детальніше</button>
+  <br /><br />
+  <a [routerLink]="['/items', item.id]">Детальніше</a>
 </div>
