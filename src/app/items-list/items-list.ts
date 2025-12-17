@@ -1,29 +1,40 @@
 import { Component } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { NgFor, AsyncPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ItemCard } from '../item-card/item-card';
+import { BehaviorSubject, combineLatest, map } from 'rxjs';
+
 import { Item } from '../shared/models/item.model';
+import { DataService } from '../shared/services/data.service';
+import { ItemCard } from '../item-card/item-card';
 
 @Component({
   selector: 'app-items-list',
   standalone: true,
-  imports: [ItemCard, NgFor, FormsModule],
+  imports: [ItemCard, NgFor, AsyncPipe, FormsModule],
   templateUrl: './items-list.html',
   styleUrl: './items-list.css',
 })
 export class ItemsList {
   searchText = '';
+  private search$ = new BehaviorSubject<string>('');
 
-  items: Item[] = [
-    { id: 1, title: 'Laptop', description: 'Powerful laptop for work', price: 1200 },
-    { id: 2, title: 'Smartphone', description: 'Modern smartphone with large display', price: 800 },
-    { id: 3, title: 'Headphones', description: 'Wireless noise-cancelling headphones', price: 250 },
-  ];
+  items$;
+  filteredItems$;
 
-  get filteredItems(): Item[] {
-    return this.items.filter(item =>
-      item.title.toLowerCase().includes(this.searchText.toLowerCase())
+  constructor(private dataService: DataService) {
+    this.items$ = this.dataService.getItems();
+
+    this.filteredItems$ = combineLatest([this.items$, this.search$]).pipe(
+      map(([items, query]) => {
+        const q = query.toLowerCase().trim();
+        if (!q) return items;
+        return items.filter(item => item.title.toLowerCase().includes(q));
+      })
     );
+  }
+
+  onSearchChange(value: string) {
+    this.search$.next(value);
   }
 
   onItemSelected(item: Item) {

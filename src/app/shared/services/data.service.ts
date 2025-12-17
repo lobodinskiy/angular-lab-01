@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { of, Observable } from 'rxjs';
 import { Item } from '../models/item.model';
 
 @Injectable({
@@ -11,8 +12,8 @@ export class DataService {
     { id: 3, title: 'Headphones', description: 'Wireless noise-cancelling headphones', price: 250 },
   ];
 
-  getItems(): Item[] {
-    return this.items;
+  getItems(): Observable<Item[]> {
+    return of(this.items);
   }
 
   getItemById(id: number): Item | undefined {
